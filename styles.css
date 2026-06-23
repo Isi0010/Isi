@@ -1,0 +1,84 @@
+:root{
+  --bg: #fff7fb;
+  --panel: #ffdfee;
+  --btn: #ffeef6;
+  --btn-press: #ffd3ea;
+  --op: #ff9fc0;
+  --eq: #ff6fa1;
+  --text: #3a2a2f;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg, #fff7fb 0%, #fff1f6 100%);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+.calculator{
+  width:360px;
+  max-width:95vw;
+  background:transparent;
+}
+.display{
+  height:120px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:flex-end;
+  padding:20px;
+  font-size:48px;
+  color:var(--text);
+}
+
+.display-wrap{border-radius:18px;padding:8px 12px 0 12px}
+.subdisplay{
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  font-size:16px;
+  color:rgba(58,42,47,0.6);
+  min-height:20px;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.keys{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:12px;
+  padding:20px;
+  background:rgba(255,255,255,0.6);
+  border-radius:24px;
+}
+.btn{
+  height:64px;
+  border-radius:50%;
+  border: none;
+  background:var(--btn);
+  font-size:20px;
+  box-shadow: 0 8px 18px rgba(255,110,150,0.12), 0 4px 0 rgba(0,0,0,0.06);
+  cursor:pointer;
+  transition: transform .12s cubic-bezier(.2,.8,.2,1), background .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 28px rgba(255,110,150,0.14)}
+.btn:active{transform:translateY(2px) scale(.98);background:var(--btn-press)}
+.btn:active{transform:translateY(2px);background:var(--btn-press)}
+.btn.op{background:var(--op);color:white; position:relative; overflow:hidden}
+.btn.eq{background:var(--eq);color:white;border-radius:50%; box-shadow: 0 10px 22px rgba(255,80,140,0.18)}
+
+.btn.op.active{ box-shadow: 0 16px 36px rgba(255,80,140,0.22); transform: translateY(-2px) scale(1.04) }
+.btn.pulse{animation:btn-pulse .42s ease}
+
+@keyframes btn-pulse{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+@keyframes flashUp{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:translateY(0)}}
+.subdisplay.show{opacity:1; transform:translateY(0); animation: flashUp .18s ease}
+.btn.wide{grid-column: 1 / span 2;border-radius:34px;height:64px;text-align:left;padding-left:28px}
+.func{background:#f7e9ef}
+
+@media (max-width:420px){
+  .display{font-size:36px;height:100px}
+  .btn{height:56px}
+}
